@@ -4,9 +4,28 @@
 def main():
     print("Bienvenido al nuevo Cajero Automático")
 
+def validar_pin():
+    PIN_CORRECTO = "1234"
+    intentos = 0
+    while intentos < 3:
+        pin_ingresado = input("Ingrese su PIN: ")
+        if pin_ingresado == PIN_CORRECTO:
+            print("PIN correcto. Bienvenido al cajero.")
+            return True
+        else:
+            intentos += 1
+            print(f"PIN incorrecto. Intentos restantes: {3 - intentos}")
+    print("Ha excedido el número de intentos. Acceso denegado.")
+    return False
+
+
 def main():
+    if not validar_pin():
+        return 
+
     saldo = 0.0
     opcion = 0
+
     while opcion != 4:
         print("\n=== Simulador Cajero Automático ===")
         print("1. Consultar saldo")
@@ -26,7 +45,7 @@ def main():
             try:
                 deposito = float(input("Ingrese el monto a depositar: "))
                 if deposito > 0:
-                    saldo += deposito
+                    saldo = saldo + deposito
                     print(f"Depósito exitoso. Nuevo saldo: ${saldo:.2f}")
                 else:
                     print("Monto inválido.")
@@ -36,7 +55,7 @@ def main():
             try:
                 retiro = float(input("Ingrese el monto a retirar: "))
                 if 0 < retiro <= saldo:
-                    saldo -= retiro
+                    saldo = saldo - retiro
                     print(f"Retiro exitoso. Nuevo saldo: ${saldo:.2f}")
                 else:
                     print("Monto inválido o saldo insuficiente.")
@@ -46,6 +65,7 @@ def main():
             print("Gracias por usar el cajero.")
         else:
             print("Opción inválida.")
+
 
 if __name__ == "__main__":
     main()
