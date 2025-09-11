@@ -5,6 +5,7 @@ def main():
     print("Bienvenido al nuevo Cajero Automático")
 
 def main():
+    saldo = 0.0
     opcion = 0
     while opcion != 4:
         print("\n=== Simulador Cajero Automático ===")
@@ -20,11 +21,27 @@ def main():
             continue
 
         if opcion == 1:
-            print("Saldo (a implementar)")
+            print(f"Saldo actual: ${saldo:.2f}")
         elif opcion == 2:
-            print("Depósito (a implementar)")
+            try:
+                deposito = float(input("Ingrese el monto a depositar: "))
+                if deposito > 0:
+                    saldo += deposito
+                    print(f"Depósito exitoso. Nuevo saldo: ${saldo:.2f}")
+                else:
+                    print("Monto inválido.")
+            except ValueError:
+                print("Entrada inválida.")
         elif opcion == 3:
-            print("Retiro (a implementar)")
+            try:
+                retiro = float(input("Ingrese el monto a retirar: "))
+                if 0 < retiro <= saldo:
+                    saldo -= retiro
+                    print(f"Retiro exitoso. Nuevo saldo: ${saldo:.2f}")
+                else:
+                    print("Monto inválido o saldo insuficiente.")
+            except ValueError:
+                print("Entrada inválida.")
         elif opcion == 4:
             print("Gracias por usar el cajero.")
         else:
